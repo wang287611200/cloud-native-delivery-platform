@@ -1,0 +1,16 @@
+node_modules
+dist
+.umi
+.umi-production
+src/.umi
+src/.umi-production
+fortuna-maestro-portal/node_modules
+fortuna-maestro-portal/dist
+fortuna-maestro-portal/src/.umi
+fortuna-maestro-portal/src/.umi-production
+.netlify
+.env
+.env.*
+secrets/
+*.log
+.DS_Store

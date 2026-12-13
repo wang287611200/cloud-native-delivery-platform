@@ -1,0 +1,41 @@
+{
+  "name": "fortuna-maestro-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud Native Delivery Platform — Multi-Region, Multi-Environment, Multi-Cluster Cross-Border Delivery Portal (Ant Design Pro v6)",
+  "scripts": {
+    "dev": "max dev",
+    "start": "max dev",
+    "build": "max build",
+    "setup": "max setup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src config tests",
+    "test": "vitest run",
+    "check:theme": "vitest run tests/themeDarkMode.test.ts",
+    "check:responsive": "vitest run tests/responsiveMobile.test.ts",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@ant-design/pro-components": "^2.8.6",
+    "@umijs/max": "^4.4.12",
+    "antd": "^5.24.0",
+    "dayjs": "^1.11.13",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "eslint": "^9.22.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^3.0.8"
+  }
+}
