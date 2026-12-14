@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getAntdThemeConfig,
   getContrastRatio,
+  getGlassContrastRatio,
   getProLayoutThemeProps,
   getRelativeLuminance,
   THEME_PALETTES,
@@ -118,5 +119,41 @@ describe('Dark Mode & Dual-Theme Architecture Checks', () => {
     expect(appSource).toContain('persistThemeMode');
     expect(appSource).toContain('lastAppliedModeRef');
     expect(appSource).toContain("document.documentElement.setAttribute('data-theme', mode)");
+  });
+
+  it('meets WCAG AA (>= 4.5:1) alpha-composited contrast on frosted glass surfaces over canvas in both light and dark modes', () => {
+    for (const mode of ['light', 'dark'] as const) {
+      const p = THEME_PALETTES[mode];
+      expect(getGlassContrastRatio(p.textPrimary, p.glass.surfaceRgba, p.bgLayout)).toBeGreaterThanOrEqual(4.5);
+      expect(getGlassContrastRatio(p.textSecondary, p.glass.surfaceRgba, p.bgLayout)).toBeGreaterThanOrEqual(4.5);
+      expect(getGlassContrastRatio(p.textPrimary, p.glass.elevatedRgba, p.bgLayout)).toBeGreaterThanOrEqual(4.5);
+      expect(getGlassContrastRatio(p.textSecondary, p.glass.elevatedRgba, p.bgLayout)).toBeGreaterThanOrEqual(4.5);
+      expect(p.glass.blurMobilePx).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it('defines glassmorphism mobile blur clamp and reduced-transparency / @supports solid fallbacks in src/global.less', () => {
+    const css = fs.readFileSync(path.join(ROOT_DIR, 'src/global.less'), 'utf8');
+    expect(css).toContain('--cndp-glass-surface');
+    expect(css).toContain('--cndp-glass-blur-mobile');
+    expect(css).toContain('prefers-reduced-transparency: reduce');
+    expect(css).toContain('@supports not');
+    expect(css).toContain('backdrop-filter: none');
+    expect(css).toContain('--cndp-scrollbar-thumb');
+    expect(css).toContain('--cndp-scrollbar-thumb-hover');
+    expect(css).toContain('::-webkit-scrollbar');
+    expect(css).toContain('scrollbar-width: thin');
+    expect(css).toContain('scrollbar-gutter: stable');
+  });
+
+  it('applies single-layer glass to .ant-pro-layout-header and keeps .ant-pro-global-header & spacer transparent', () => {
+    const css = fs.readFileSync(path.join(ROOT_DIR, 'src/global.less'), 'utf8');
+    expect(css).toMatch(
+      /\.ant-pro-layout\s+\.ant-pro-layout-header\s*\{[^}]*background:\s*var\(--cndp-glass-elevated\)\s*!important;/,
+    );
+    expect(css).toMatch(
+      /\.ant-pro-layout\s+\.ant-layout-header:not\(\.ant-pro-layout-header\),\s*\.ant-pro-layout\s+\.ant-pro-global-header\s*\{[^}]*background:\s*transparent\s*!important;[^}]*backdrop-filter:\s*none\s*!important;/,
+    );
+    expect(css).not.toMatch(/\.ant-pro-global-header\s*,\s*\.ant-pro-layout\s+\.ant-layout-header/);
   });
 });

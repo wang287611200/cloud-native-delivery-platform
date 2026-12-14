@@ -40,7 +40,7 @@ const defaultSettings: ProLayoutProps & {
       colorMenuItemDivider: '#E2E8F0',
     },
     pageContainer: {
-      colorBgPageContainer: '#F4F6F9',
+      colorBgPageContainer: '#EEF3FB',
       paddingInlinePageContainerContent: 24,
       paddingBlockPageContainerContent: 20,
     },

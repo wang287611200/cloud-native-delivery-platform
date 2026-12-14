@@ -1,7 +1,7 @@
-# Cloud Native Delivery Platform — 前端门户现行架构与设计总规（v3.1 Living Spec）
+# Cloud Native Delivery Platform — 前端门户现行架构与设计总规（v3.2 Living Spec）
 
 > [!NOTE]
-> **文档定位**：本文件为当前门户的**唯一现行权威设计与架构总规（Single Source of Truth）**，已与 `fortuna-maestro-portal/` 最新代码及线上公网版本 100% 对齐。历史阶段演进推导请参见同目录下归档蓝图（`platform_v2_architecture_blueprint.md`、`platform_v3_ddd_refactor_blueprint.md`、`mobile_adaptation_blueprint.md`）。
+> **文档定位**：本文件为当前门户的架构与交互总规，视觉材质与 Token 契约以仓库根目录 **[`DESIGN.md`](../DESIGN.md)**（`@google/design.md` 双层格式）为准，两者已与 `fortuna-maestro-portal/` 最新代码及线上公网版本 100% 对齐。历史阶段演进推导请参见同目录下归档蓝图（`platform_v2_architecture_blueprint.md`、`platform_v3_ddd_refactor_blueprint.md`、`mobile_adaptation_blueprint.md`）。
 >
 > - **前端应用主目录**：`fortuna-maestro-portal/`（包名 `fortuna-maestro-portal`，文档归档于根目录 `docs/`，实现代码与文档严格分离）
 > - **技术栈与工具链**：原生 **Ant Design Pro v6**（Umi 4 / `@umijs/max` + React 18 + TypeScript + Ant Design 5 + `@ant-design/pro-components`）+ Vitest + ESLint + `npm`
@@ -178,19 +178,23 @@ PortalRootApp (src/app.tsx + Umi Max Root ConfigProvider + useAntdConfigSetter)
 
 ## 3. 视觉系统、双主题、三端响应式与自动化防回归规范
 
-### 3.1 精工云原生双主题 Design Token（`src/services/themeConfig.ts` + `src/global.less`）
+### 3.1 分级精工毛玻璃双主题 Design Token（`../DESIGN.md` + `src/services/themeConfig.ts` + `src/global.less`）
 
-- **美学准则**：瑞士网格高密度运维风格，1px 结构细线分层、无营销渐变与厚重阴影；所有状态采用「**图标 + 语义色 + 中文文本**」三重编码；技术标识统一使用等宽字体（`.cndp-mono`，`tabular-nums`）。
+- **设计语言**：全站默认采用**「分级精工毛玻璃（Tiered Precision Glassmorphism）」**（完整机器可读 Token 与防跑偏红线见 [DESIGN.md](../DESIGN.md)）：
+  - **通透玻璃层**：顶栏、侧栏、移动上下文条/底栏、`.cndp-panel`、`.cndp-env-card` 与 `Drawer` 采用半透明毛玻璃（浅色冷雾 `#EEF3FB` + `rgba(255,255,255,0.72)` / `blur(20px)`；暗夜深空 `#060A14` + `rgba(15,23,42,0.68)` / `blur(18px)`），配 `1px` 高光描边与低饱和弥散环境光。
+  - **高可读保护层**：高密度 `<Table>` 数据单元格、`.cndp-log-console` YAML/日志终端及表单输入框维持高不透明度实色底面；位于 `.cndp-panel` 内部的 `.cndp-tier-card` 禁用二次 `backdrop-filter`（同屏嵌套严格 `<= 2` 层）。
+  - **性能与无障碍降级**：`< 768px` 手机端模糊半径收敛为 `12px`，并强制内建 `prefers-reduced-transparency: reduce` 与 `@supports not (backdrop-filter: blur(1px))` 实色降级回退。
 - **双主题同步机制**：通过 `ThemeSyncShell` 内的 `useAntdConfigSetter()`（以 `setAntdConfigRef` + `lastAppliedModeRef` 防止渲染循环）同步根节点 `ConfigProvider`、`ProLayout`（暗色切换 `navTheme: 'realDark'`）与 `<html data-theme>`，并通过 `localStorage['cndp-theme-mode']` 持久化。
 
-| 语义类别 | AntD 5 / CSS 变量 | 浅色精工（Light） | 暗色运维（Ops-Dark） | 规范约束 |
+| 语义类别 | AntD 5 / CSS 变量 | 浅色冷雾毛玻璃（Light Frosted） | 暗夜深空毛玻璃（Dark Glass） | 规范约束 |
 | :--- | :--- | :--- | :--- | :--- |
 | **品牌主色** | `colorPrimary` / `--cndp-primary` | `#1D4ED8` | `#3B82F6` | 主 CTA、选中导航与激活边框 |
-| **画布底层** | `colorBgLayout` / `--cndp-bg-canvas` | `#F4F6F9` | `#0B0F17` | 页面底层画布 |
-| **容器表面** | `colorBgContainer` / `--cndp-bg-surface` | `#FFFFFF` | `#121824` | 面板、表格、顶栏与侧栏（严禁组件硬编码浅色背景） |
-| **次级表面** | `--cndp-bg-subtle` | `#F8FAFC` | `#1A2232` | 表头、节点标题栏、悬浮态与下拉弹层 |
-| **结构边框** | `--cndp-border` / `--cndp-border-strong` | `#E2E8F0` / `#CBD5E1` | `#263245` / `#334155` | 1px 清晰边界 |
-| **主 / 次文本** | `--cndp-text-primary` / `--cndp-text-secondary` | `#0F172A` / `#475569` | `#F1F5F9` / `#94A3B8` | 满足 **WCAG AA（>= 4.5:1）** 对比度 |
+| **画布底层** | `colorBgLayout` / `--cndp-bg-canvas` | `#EEF3FB`（冷雾柔光底） | `#060A14`（深空钴蓝底） | 页面底层弥散光晕画布 |
+| **一级毛玻璃** | `--cndp-glass-surface` | `rgba(255, 255, 255, 0.72)` · `20px` | `rgba(15, 23, 42, 0.68)` · `18px` | 顶栏、侧栏、主面板、环境卡、底栏、抽屉（移动 `12px`） |
+| **二级悬浮玻璃** | `--cndp-glass-elevated` | `rgba(255, 255, 255, 0.84)` | `rgba(30, 41, 59, 0.76)` | 嵌套节点卡（关闭二次模糊，保障性能） |
+| **实色保护底** | `colorBgContainer` / `--cndp-bg-surface` | `#FFFFFF` / `#F8FAFC` | `#121824` / `#1A2232` | 高密度表格、表单输入与降级回退实色（严禁硬编码浅色） |
+| **玻璃边缘线** | `--cndp-glass-border` / `--cndp-border` | `rgba(148, 163, 184, 0.28)` / `#E2E8F0` | `rgba(148, 163, 184, 0.22)` / `#263245` | 1px 细线 + 内高光描边 |
+| **主 / 次文本** | `--cndp-text-primary` / `--cndp-text-secondary` | `#0F172A` / `#475569` | `#F8FAFC` / `#94A3B8` | **实色与 Alpha 合成玻璃底色均 >= 4.5:1（WCAG AA）** |
 | **状态语义色** | `--cndp-success` / `warning` / `error` | `#15803D` / `#B45309` / `#B91C1C` | `#4ADE80` / `#FBBF24` / `#F87171` | 绿/琥珀/红三态 |
 | **跨境边界色** | `--cndp-cross-border` | `#4338CA` | `#818CF8` | 专用于跨境虚线隔离带与合规盾牌 |
 
@@ -213,11 +217,11 @@ PortalRootApp (src/app.tsx + Umi Max Root ConfigProvider + useAntdConfigSetter)
 
 ```bash
 cd fortuna-maestro-portal
-npm run check:theme       # tests/themeDarkMode.test.ts（双主题 Token、WCAG AA 对比度、禁止硬编码浅色背景）
+npm run check:theme       # tests/themeDarkMode.test.ts（双主题 Token、玻璃层 Alpha 合成 WCAG AA 对比度、降级回退与零硬编码浅色背景）
 npm run check:responsive  # tests/responsiveMobile.test.ts（viewport-fit=cover、禁止抽屉硬编码像素宽、强制表格横滑、断点与 4 大移动卡片校验）
 npm run typecheck         # tsc --noEmit（严格类型安全，零 any）
 npm run lint              # eslint src config tests
-npm test                  # Vitest 全量 4 套测试（32 个用例：RBAC、1:1/N:1 配额、封网豁免、4 字菜单、双主题、响应式、三段式拓扑）
+npm test                  # Vitest 全量 4 套测试（34 个用例：RBAC、1:1/N:1 配额、封网豁免、4 字菜单、双主题与毛玻璃合成对比度、响应式、三段式拓扑）
 npm run build             # max build 生产构建
 ```
 

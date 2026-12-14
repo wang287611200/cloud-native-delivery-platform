@@ -111,4 +111,20 @@ describe('Mobile & Tablet Responsive Architecture Checks', () => {
       expect(src).toContain('useResponsiveViewport');
     }
   });
+
+  it('wires Option A single-row environment rail and uncluttered tabs on AppDelivery Detail', () => {
+    const css = fs.readFileSync(path.join(ROOT_DIR, 'src/global.less'), 'utf8');
+    const detailSource = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/pages/AppDelivery/Detail.tsx'),
+      'utf8',
+    );
+
+    expect(css).toContain('.cndp-env-rail');
+    expect(css).toContain('.cndp-env-rail-item');
+    expect(css).toContain('.cndp-env-rail-add');
+    expect(css).toContain('.cndp-topology-footer');
+    expect(detailSource).toContain('cndp-env-rail');
+    expect(detailSource).toContain('cndp-env-rail-item');
+    expect(detailSource).not.toContain('tabBarExtraContent');
+  });
 });

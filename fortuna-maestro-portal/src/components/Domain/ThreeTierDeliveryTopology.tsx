@@ -24,6 +24,7 @@ interface ThreeTierDeliveryTopologyProps {
   canApprove: boolean;
   onAction?: (deliveryId: string, action: DeliveryAction) => void;
   onInspectEvidence?: (record: DeliveryRecord) => void;
+  footer?: React.ReactNode;
 }
 
 function getControlPlaneBadge(record: DeliveryRecord): { tone: PillTone; label: string } {
@@ -76,6 +77,7 @@ export const ThreeTierDeliveryTopology: React.FC<ThreeTierDeliveryTopologyProps>
   canApprove,
   onAction,
   onInspectEvidence,
+  footer,
 }) => {
   const { isMobile, isTablet } = useResponsiveViewport();
   const isStacked = isMobile || isTablet;
@@ -348,6 +350,8 @@ export const ThreeTierDeliveryTopology: React.FC<ThreeTierDeliveryTopologyProps>
           </div>
         </div>
       </div>
+
+      {footer && <div className="cndp-topology-footer">{footer}</div>}
     </div>
   );
 };

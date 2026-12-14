@@ -29,6 +29,15 @@ export function persistThemeMode(mode: ThemeMode): void {
   }
 }
 
+export interface GlassMaterialSpec {
+  surfaceRgba: string;
+  elevatedRgba: string;
+  blurDesktopPx: number;
+  blurMobilePx: number;
+  specularBorder: string;
+  hairlineBorder: string;
+}
+
 export interface ThemePaletteSpec {
   primary: string;
   bgLayout: string;
@@ -44,12 +53,13 @@ export interface ThemePaletteSpec {
   menuSelectedText: string;
   menuHoverBg: string;
   menuHoverText: string;
+  glass: GlassMaterialSpec;
 }
 
 export const THEME_PALETTES: Record<ThemeMode, ThemePaletteSpec> = {
   light: {
     primary: '#1D4ED8',
-    bgLayout: '#F4F6F9',
+    bgLayout: '#EEF3FB',
     bgContainer: '#FFFFFF',
     bgElevated: '#FFFFFF',
     bgSubtle: '#F8FAFC',
@@ -62,22 +72,38 @@ export const THEME_PALETTES: Record<ThemeMode, ThemePaletteSpec> = {
     menuSelectedText: '#1D4ED8',
     menuHoverBg: '#F8FAFC',
     menuHoverText: '#0F172A',
+    glass: {
+      surfaceRgba: 'rgba(255, 255, 255, 0.72)',
+      elevatedRgba: 'rgba(255, 255, 255, 0.84)',
+      blurDesktopPx: 20,
+      blurMobilePx: 12,
+      specularBorder: 'rgba(255, 255, 255, 0.85)',
+      hairlineBorder: 'rgba(148, 163, 184, 0.28)',
+    },
   },
   dark: {
     primary: '#3B82F6',
-    bgLayout: '#0B0F17',
+    bgLayout: '#060A14',
     bgContainer: '#121824',
     bgElevated: '#1A2232',
     bgSubtle: '#1A2232',
     border: '#263245',
     borderStrong: '#334155',
-    textPrimary: '#F1F5F9',
+    textPrimary: '#F8FAFC',
     textSecondary: '#94A3B8',
     menuText: '#CBD5E1',
     menuSelectedBg: '#1D2C4A',
     menuSelectedText: '#60A5FA',
     menuHoverBg: '#1A2232',
     menuHoverText: '#F8FAFC',
+    glass: {
+      surfaceRgba: 'rgba(15, 23, 42, 0.68)',
+      elevatedRgba: 'rgba(30, 41, 59, 0.76)',
+      blurDesktopPx: 18,
+      blurMobilePx: 12,
+      specularBorder: 'rgba(148, 163, 184, 0.24)',
+      hairlineBorder: 'rgba(51, 65, 85, 0.55)',
+    },
   },
 };
 
@@ -205,4 +231,41 @@ export function getContrastRatio(hexA: string, hexB: string): number {
   const lighter = Math.max(l1, l2);
   const darker = Math.min(l1, l2);
   return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function parseRgba(rgba: string): [number, number, number, number] {
+  const match = rgba.match(
+    /rgba?\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)(?:\s*,\s*(\d+(?:\.\d+)?))?\s*\)/i,
+  );
+  if (!match) {
+    throw new Error(`Invalid rgba string: ${rgba}`);
+  }
+  return [
+    Number.parseFloat(match[1]),
+    Number.parseFloat(match[2]),
+    Number.parseFloat(match[3]),
+    match[4] !== undefined ? Number.parseFloat(match[4]) : 1,
+  ];
+}
+
+export function compositeRgbaOverHex(rgba: string, backdropHex: string): string {
+  const [fgR, fgG, fgB, alpha] = parseRgba(rgba);
+  const [bgR, bgG, bgB] = hexToRgb(backdropHex);
+  const toHex = (value: number) =>
+    Math.min(255, Math.max(0, Math.round(value)))
+      .toString(16)
+      .padStart(2, '0');
+  const r = fgR * alpha + bgR * (1 - alpha);
+  const g = fgG * alpha + bgG * (1 - alpha);
+  const b = fgB * alpha + bgB * (1 - alpha);
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+export function getGlassContrastRatio(
+  textHex: string,
+  glassRgba: string,
+  backdropHex: string,
+): number {
+  const effectiveSurfaceHex = compositeRgbaOverHex(glassRgba, backdropHex);
+  return getContrastRatio(textHex, effectiveSurfaceHex);
 }

@@ -202,7 +202,7 @@ const AppDeliveryDetailPage: React.FC = () => {
 
   return (
     <PageContainer header={{ title: undefined, breadcrumb: undefined }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
         {/* Breathable Detail Identity Bar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <Space size={8} style={{ fontSize: 12, color: 'var(--cndp-text-secondary)' }}>
@@ -235,21 +235,18 @@ const AppDeliveryDetailPage: React.FC = () => {
                 {activeApp.name}
               </Text>
               <AppLifecycleBadge status={activeApp.lifecycleStatus} compact={false} />
-              {selectedEnvCard && (
-                <DataProvenanceTag
-                  kind="plane_reported"
-                  detail={`${selectedEnvCard.regionPlaneId} · ${currentDelivery?.managedCluster.reportedAt ?? '实时'}`}
-                />
-              )}
               {access.isExternalGuest && <Tag color="gold">受邀游客 · 只读</Tag>}
             </Space>
 
             <Space size={8} wrap>
-              <AccessGuardWrapper allowed={canMutateCurrentApp && unmountedEnvs.length > 0}>
-                <Button icon={<LinkOutlined />} onClick={() => setAttachEnvModalOpen(true)}>
-                  挂载环境
+              {currentDelivery && (
+                <Button
+                  icon={<HistoryOutlined />}
+                  onClick={() => setTimelineDrawerOpen(true)}
+                >
+                  审计时间线 ({currentDelivery.auditTimeline.length})
                 </Button>
-              </AccessGuardWrapper>
+              )}
               <AccessGuardWrapper allowed={canMutateCurrentApp}>
                 <Button
                   type="primary"
@@ -281,86 +278,118 @@ const AppDeliveryDetailPage: React.FC = () => {
           />
         )}
 
-        {/* Compact Environment Switcher Row */}
-        <Row gutter={[14, 14]}>
+        {/* Option A: Single-Row Compact Environment Switcher Rail */}
+        <div
+          className="cndp-env-rail"
+          data-testid="env-switcher-rail"
+          role="tablist"
+          aria-label="部署环境切换"
+        >
           {envCards.map((card) => {
             const isSelected = card.envIdentifier === effectiveSelectedEnv;
             const badge = envPill(card.delivery?.overallStatus);
+            const versionText = card.delivery
+              ? card.delivery.overallStatus === 'rolling_out'
+                ? `${card.delivery.previousVersion} → ${card.delivery.version}`
+                : card.delivery.version
+              : '待首次交付';
             return (
-              <Col key={card.envIdentifier} xs={24} sm={12} lg={6}>
+              <div
+                key={card.envIdentifier}
+                role="tab"
+                aria-selected={isSelected}
+                tabIndex={0}
+                title={`${card.envIdentifier} · ${card.clusterName}`}
+                className={`cndp-env-rail-item ${isSelected ? 'cndp-env-rail-item-active' : ''}`}
+                onClick={() => setSelectedEnv(card.envIdentifier)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedEnv(card.envIdentifier);
+                  }
+                }}
+              >
                 <div
-                  role="button"
-                  tabIndex={0}
-                  className={`cndp-env-card ${isSelected ? 'cndp-env-card-active' : ''}`}
-                  onClick={() => setSelectedEnv(card.envIdentifier)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') setSelectedEnv(card.envIdentifier);
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
                   }}
                 >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      marginBottom: 6,
-                    }}
-                  >
-                    <Space size={6}>
-                      <Text strong className="cndp-mono" style={{ fontSize: 15 }}>
-                        {card.envIdentifier}
-                      </Text>
-                      {card.isCrossBorder && <Tag color="geekblue">跨境</Tag>}
-                    </Space>
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--cndp-text-secondary)' }}>
-                    <span className="cndp-mono">{card.clusterName}</span>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 8,
-                      marginTop: 10,
-                    }}
-                  >
-                    <span className="cndp-mono" style={{ fontSize: 12, fontWeight: 500 }}>
-                      {card.delivery
-                        ? card.delivery.overallStatus === 'rolling_out'
-                          ? `${card.delivery.previousVersion} → ${card.delivery.version}`
-                          : card.delivery.version
-                        : '待首次交付'}
-                    </span>
-                    <SemanticStatusPill tone={badge.tone} label={badge.label} compact />
-                  </div>
+                  <Space size={6} align="center">
+                    <Text strong className="cndp-mono" style={{ fontSize: 14 }}>
+                      {card.envIdentifier}
+                    </Text>
+                    {card.isCrossBorder && (
+                      <Tag
+                        color="geekblue"
+                        style={{
+                          marginInlineEnd: 0,
+                          fontSize: 11,
+                          lineHeight: '18px',
+                          paddingInline: 6,
+                        }}
+                      >
+                        跨境
+                      </Tag>
+                    )}
+                  </Space>
+                  <SemanticStatusPill tone={badge.tone} label={badge.label} compact />
                 </div>
-              </Col>
+
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                    fontSize: 12,
+                  }}
+                >
+                  <span className="cndp-mono" style={{ fontWeight: 500, whiteSpace: 'nowrap' }}>
+                    {versionText}
+                  </span>
+                  <span
+                    className="cndp-mono"
+                    style={{
+                      fontSize: 11,
+                      color: 'var(--cndp-text-muted)',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      maxWidth: 112,
+                    }}
+                  >
+                    {card.clusterName}
+                  </span>
+                </div>
+              </div>
             );
           })}
-        </Row>
 
-        {/* Focused 3-Tab Separation (ZERO visual overload) */}
+          <AccessGuardWrapper allowed={canMutateCurrentApp && unmountedEnvs.length > 0}>
+            <button
+              type="button"
+              className="cndp-env-rail-add"
+              onClick={() => setAttachEnvModalOpen(true)}
+            >
+              <LinkOutlined />
+              <span>挂载环境</span>
+            </button>
+          </AccessGuardWrapper>
+        </div>
+
+        {/* Focused 3-Tab Separation */}
         <Tabs
           activeKey={activeTab}
           onChange={setActiveTab}
-          tabBarExtraContent={
-            activeTab === 'chain' && currentDelivery ? (
-              <Button
-                type="link"
-                size="small"
-                icon={<HistoryOutlined />}
-                onClick={() => setTimelineDrawerOpen(true)}
-              >
-                审计时间线 ({currentDelivery.auditTimeline.length})
-              </Button>
-            ) : null
-          }
           items={[
             {
               key: 'chain',
               label: '跨境交付链路',
               children: (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                   {currentDelivery ? (
                     <>
                       <ThreeTierDeliveryTopology
@@ -372,34 +401,25 @@ const AppDeliveryDetailPage: React.FC = () => {
                           message.success(`交付单 ${id} 状态已更新`);
                         }}
                         onInspectEvidence={handleOpenEvidence}
+                        footer={
+                          <>
+                            <span>
+                              制品契约来源：构建中心制品仓库{' '}
+                              <span className="cndp-mono">
+                                {currentDelivery.controlPlane.digest}
+                              </span>
+                            </span>
+                            <DataProvenanceTag
+                              kind="plane_reported"
+                              detail={`${currentDelivery.executionPlane.planeId} · ${currentDelivery.managedCluster.reportedAt}上报`}
+                            />
+                          </>
+                        }
                       />
 
-                      <div
-                        className="cndp-panel"
-                        style={{
-                          padding: '10px 16px',
-                          fontSize: 12,
-                          color: 'var(--cndp-text-secondary)',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: 8,
-                        }}
-                      >
-                        <span>
-                          制品契约来源：构建中心制品仓库{' '}
-                          <span className="cndp-mono">{currentDelivery.controlPlane.digest}</span>
-                        </span>
-                        <span>
-                          执行态来源：区域执行面{' '}
-                          <span className="cndp-mono">{currentDelivery.executionPlane.planeId}</span>{' '}
-                          ({currentDelivery.managedCluster.reportedAt}上报)
-                        </span>
-                      </div>
-
                       {currentDelivery.rolloutBatches && currentDelivery.rolloutBatches.length > 0 && (
-                        <div className="cndp-panel" style={{ padding: '16px 20px' }}>
-                          <Text strong style={{ display: 'block', fontSize: 14, marginBottom: 14 }}>
+                        <div className="cndp-panel" style={{ padding: '14px 18px' }}>
+                          <Text strong style={{ display: 'block', fontSize: 14, marginBottom: 10 }}>
                             多区域分批灰度放量计划（异常自动熔断暂停）
                           </Text>
                           <Steps
@@ -417,7 +437,7 @@ const AppDeliveryDetailPage: React.FC = () => {
                                       : 'wait',
                               description: (
                                 <span className="cndp-mono" style={{ fontSize: 12 }}>
-                                  {b.envIdentifier} · {b.canaryPct}% 放量 · 观测 {b.observationMin}m
+                                  {b.envIdentifier} · {b.canaryPct}% · {b.observationMin}m
                                 </span>
                               ),
                             }))}

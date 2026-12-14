@@ -3,7 +3,7 @@
 面向国内研发与运维人员的多区域、多环境、多集群云原生统一交付门户，突出「全局控制面 → 跨境合规边界 → 区域执行面单向 Pull → 纳管集群」三层安全合规架构。
 前端应用主目录位于 `fortuna-maestro-portal/`，平台架构与验收文档独立归档于 `docs/`，实现文档与应用代码分离。
 技术栈：原生 **Ant Design Pro v6（Umi 4 / `@umijs/max` + React 18 + TypeScript + Ant Design 5 + `@ant-design/pro-components`）** + Vitest。
-所有界面必须遵循精工云原生浅色/暗色双主题规范、左侧菜单与分组统一 4 个中文字、三段式跨境交付节点样式统一、单菜单操作深度不超过 3~4 层。
+所有界面必须遵循根目录 [`DESIGN.md`](./DESIGN.md) 定义的分级精工毛玻璃浅色/暗色双主题视觉契约、左侧菜单与分组统一 4 个中文字、三段式跨境交付节点样式统一、单菜单操作深度不超过 3~4 层。
 
 ## 准确命令（在 `fortuna-maestro-portal/` 目录执行，或使用 `npm --prefix fortuna-maestro-portal`）
 

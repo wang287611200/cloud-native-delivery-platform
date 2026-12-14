@@ -70,7 +70,7 @@
   - **公网访问地址**：https://fortuna-maestro-portal.netlify.app
   - **深链实测示例**：https://fortuna-maestro-portal.netlify.app/delivery/apps/app-order （整页刷新 HTTP 200，0 报错）
   - **Netlify 项目控制台**：https://app.netlify.com/projects/fortuna-maestro-portal
-  - **Site ID / Deploy ID**：`89d0c3a7-eec7-402b-926f-f5d8d9da305a` / `6b1e0becdf1ec415dc285ffd`（含全站移动端/平板响应式改造）
+  - **Site ID / Deploy ID**：`89d0c3a7-eec7-402b-926f-f5d8d9da305a` / `6b2017a1308aceed765fdb67`（含分级精工毛玻璃双主题 + 全站三端响应式 + 双主题极细滚动条优化）
   - **访问控制**：公开免密（`requiresPassword: false`、`requiresSSOTeamLogin: false`）
 
 ---
@@ -84,5 +84,15 @@
   - **手机 `390×844`（浅/暗双主题）**：紧凑顶栏 + 上下文条（团队/区域/执行面健康）+ 固定底部 4 入口快捷导航（态势总览 / 审批中心 / 应用交付 / 漂移巡检，适配安全区，外部游客自动隐藏）+ 4 大高频页卡片视图 + 纵向三段式跨境链路（横向虚线跨境边界 + 向下 Pull 箭头）+ `100%` 全宽抽屉；`/delivery/apps/app-order` 整页刷新 HTTP 200，无横向溢出。
   - **平板 `768×1024`**：紧凑顶栏与上下文条零挤压、纵向三段式链路完整呈现、底部手机栏自动隐藏，无横向溢出。
   - **桌面 `1440×900`**：完整恢复桌面顶栏、固定侧栏与横向三段式跨境交付链路。
+
+---
+
+## 六、分级精工毛玻璃双主题（Tiered Precision Glassmorphism）正式融入验收
+
+- **根视觉契约**：[../DESIGN.md](../DESIGN.md)（遵循 `@google/design.md` 双层规范，同步更新 [portal_design_spec.md](./portal_design_spec.md) `v3.2`、[README.md](./README.md)、[../AGENTS.md](../AGENTS.md) 与 `ui-worker.md`；清理临时草稿 `docs/DESIGN.glassmorphism.md`）。
+- **核心代码落地**：[themeConfig.ts](../fortuna-maestro-portal/src/services/themeConfig.ts)（新增 `GlassMaterialSpec` 与 Alpha 合成对比度工具函数）、[global.less](../fortuna-maestro-portal/src/global.less)（顶栏/侧栏/面板/环境卡/底栏/抽屉毛玻璃材质；嵌套卡片关闭二次模糊；表格与终端保持实色可读底；`< 768px` 模糊收敛 `12px`；内建 `prefers-reduced-transparency` 与 `@supports not` 实色回退）及 [defaultSettings.ts](../fortuna-maestro-portal/config/defaultSettings.ts)。
+- **自动化门禁与签字**：`npm run check:theme`（8/8，新增双主题玻璃 Alpha 合成 WCAG AA `>= 4.5:1` 与降级规则校验）+ `npm run check:responsive`（6/6）+ `typecheck` + `lint` + `npm test`（4 文件 **34/34**）+ `build` 全部 exit code `0`，并获独立验证者 **`@verifier [approved]`**。
+- **线上公网复测**：Deploy ID `6b2017a1308aceed765fdb67` 已在 `https://fortuna-maestro-portal.netlify.app/delivery/apps/app-order` 完成 `1440×900`（浅色冷雾 / 暗夜深空毛玻璃双向切换）、`1440×820`（侧边栏 5px 悬停渐显胶囊滚动条浅/暗双主题实测，零横向抖动）与 `390×844`（整页刷新 HTTP 200、零横向溢出、0 Console 错误）验收。
+
 
 

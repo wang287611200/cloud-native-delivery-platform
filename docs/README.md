@@ -6,7 +6,8 @@
 
 | 文档 | 定位 | 说明 |
 | :--- | :--- | :--- |
-| **[portal_design_spec.md](./portal_design_spec.md)** | **现行总规（Living Spec · v3.1）** | 与当前代码 100% 对齐：双中心与 DDD 领域边界、5 分组 18 项 4 字菜单 + 5 个独立详情页、真实组件树、双主题 Token、三端响应式规范、自动化防回归门禁与桌面/移动端实测图 |
+| **[../DESIGN.md](../DESIGN.md)** | **视觉与材质契约（`@google/design.md`）** | 唯一视觉 Token 源：分级精工毛玻璃双主题（Light Frosted / Dark Glass）、双层玻璃嵌套上限、移动模糊收敛与降级红线 |
+| **[portal_design_spec.md](./portal_design_spec.md)** | **现行架构与交互总规（Living Spec · v3.2）** | 与当前代码 100% 对齐：双中心与 DDD 领域边界、5 分组 18 项 4 字菜单 + 5 个独立详情页、真实组件树、双主题毛玻璃落地与防回归门禁 |
 | **[delivery_verification_summary.md](./delivery_verification_summary.md)** | **交付与线上验收报告** | 自动化检查结果、独立验证者签字、目录分离记录与 Netlify 公网环境（https://fortuna-maestro-portal.netlify.app）验收证据 |
 
 ## 历史演进蓝图（Archive · 供追溯设计决策）
@@ -22,3 +23,5 @@
 - `assets/desktop-app-delivery-dark.png`：桌面端（`1440×900`）Ops-Dark 应用交付独立详情页实测图
 - `assets/mobile-three-tier-dark.png`：手机端（`390×844`）Ops-Dark 纵向三段式跨境链路与底部快捷导航实测图
 - `assets/mobile-app-delivery-live.png`：手机端（`390×844`）Netlify 公网应用交付工作台实测图
+- `assets/glassmorphism-order-service-dark.jpg`：暗夜深空毛玻璃（Dark Glass）`order-service` 原型参考图
+- `assets/glassmorphism-order-service-light.jpg`：浅色冷雾毛玻璃（Light Frosted Glass）`order-service` 原型参考图
