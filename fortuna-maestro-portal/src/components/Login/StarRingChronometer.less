@@ -1,0 +1,815 @@
+.cndp-sr-svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  cursor: pointer;
+  user-select: none;
+
+  /* ===== SHARED MOTION & BASELINE TRANSITIONS (0ms turn-off delay) ===== */
+  .sr-bg {
+    opacity: 0;
+    transition: opacity 950ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+  .sr-core-aura {
+    opacity: 0;
+    transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+  .sr-axis {
+    stroke-width: 0.5;
+    transition: stroke-opacity 700ms ease 0ms;
+  }
+  .sr-tick {
+    stroke-width: 0.6;
+    stroke-linecap: round;
+    transition: stroke 260ms ease-out, stroke-opacity 320ms ease-out, stroke-width 220ms ease-out;
+  }
+  .sr-tick-m {
+    stroke-width: 0.95;
+    stroke-linecap: round;
+    transition: stroke 260ms ease-out, stroke-opacity 320ms ease-out, stroke-width 220ms ease-out;
+  }
+  .sr-sec-pip {
+    stroke-width: 0.35;
+    transition: fill 360ms ease 0ms, fill-opacity 360ms ease 0ms, stroke 360ms ease 0ms;
+  }
+  .sr-collar {
+    fill: none;
+    stroke-width: 0.85;
+    transition: stroke 420ms ease 0ms;
+  }
+  .sr-hand-frame {
+    stroke-width: 0.52;
+    fill-rule: evenodd;
+    stroke-linejoin: round;
+    transition: all 420ms ease 0ms;
+  }
+  .sr-hand-lume {
+    transition: all 380ms ease 0ms;
+  }
+  .sr-track {
+    stroke-width: 0.8;
+    transition: stroke 750ms ease 0ms, stroke-opacity 750ms ease 0ms;
+  }
+  .sr-track-gold {
+    stroke-width: 0.7;
+    stroke-dasharray: 2 5;
+    transition: stroke-opacity 750ms ease 0ms;
+  }
+  .sr-vein-1 {
+    stroke-width: 0.9;
+    transition: stroke-opacity 360ms ease 0ms;
+  }
+  .sr-vein-2 {
+    stroke-width: 0.85;
+    transition: stroke-opacity 420ms ease 0ms;
+  }
+
+  .sr-core-bg {
+    stroke-width: 1;
+    transition: stroke 220ms ease 0ms, stroke-width 220ms ease 0ms;
+  }
+  .sr-core-facet {
+    stroke-width: 0.75;
+    transition: fill-opacity 220ms ease 0ms, stroke 220ms ease 0ms, stroke-opacity 220ms ease 0ms;
+  }
+  .sr-core-inner {
+    stroke-width: 0.8;
+    transition: stroke 200ms ease 0ms, stroke-opacity 200ms ease 0ms;
+  }
+  .sr-core-lamp {
+    transition: opacity 180ms ease 0ms;
+  }
+
+  .sr-relay-shell {
+    stroke-width: 1.05;
+    transition: stroke 360ms ease 0ms, stroke-opacity 360ms ease 0ms, stroke-width 360ms ease 0ms;
+  }
+  .sr-relay-core,
+  .sr-relay-spark {
+    transition: fill-opacity 360ms ease 0ms, opacity 360ms ease 0ms;
+  }
+  .sr-relay-ring {
+    stroke-width: 0.7;
+  }
+
+  .sr-node-ring {
+    stroke-width: 1;
+    transition: stroke 360ms ease 0ms, stroke-opacity 360ms ease 0ms, stroke-width 360ms ease 0ms;
+  }
+  .sr-node-gold {
+    stroke-width: 0.75;
+    transition: stroke 360ms ease 0ms, stroke-opacity 360ms ease 0ms;
+  }
+  .sr-node-dot {
+    transition: opacity 360ms ease 0ms;
+  }
+  .sr-node-halo {
+    stroke-width: 0.72;
+  }
+  .sr-node-aura {
+    opacity: 0;
+    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+  .sr-relay-caustic,
+  .sr-relay-ring,
+  .sr-node-halo {
+    transform-origin: 0 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Calm steady-state bidirectional ribbons */
+  .sr-flow-orb {
+    stroke-width: 1.15;
+    stroke-dasharray: 104 896;
+    opacity: 0.06;
+    transition: opacity 780ms ease 0ms;
+    animation: cndp-sr-f1000 8.6s linear infinite;
+  }
+  .sr-flow-out {
+    stroke-width: 1;
+    stroke-dasharray: 28 172;
+    opacity: 0.04;
+    transition: opacity 780ms ease 0ms;
+    animation: cndp-sr-f200-out 5.2s linear infinite;
+  }
+  .sr-flow-back {
+    stroke-width: 0.95;
+    stroke-dasharray: 24 176;
+    opacity: 0;
+    transition: opacity 780ms ease 0ms;
+    animation: cndp-sr-f200-in 5.2s linear infinite;
+  }
+
+  /* Two-stage one-shot pulses: Outbound (Intent) & Inbound (Status Report) */
+  .sr-opt-c-out,
+  .sr-opt-a-out {
+    stroke-dasharray: 46 220;
+    stroke-dashoffset: 46;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sr-opt-a-in,
+  .sr-opt-c-in {
+    stroke-dasharray: 46 220;
+    stroke-dashoffset: -200;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ===== TWO-STAGE BIDIRECTIONAL CHOREOGRAPHY (SHARED TIMING) ===== */
+  &.is-lit {
+    /* Stage 1 (260..1060ms): Outbound Intent (Core -> Relays -> 6 Clusters) */
+    .sr-opt-c-out {
+      animation: cndp-sr-pulse-out 380ms cubic-bezier(0.3, 0.08, 0.24, 1) 260ms 1 both;
+    }
+    .sr-opt-a-out {
+      animation: cndp-sr-pulse-out 440ms cubic-bezier(0.28, 0.08, 0.24, 1) 620ms 1 both;
+    }
+
+    /* Stage 2 (1160..1930ms): Inbound Status Report (6 Clusters -> Relays -> Core) */
+    .sr-opt-a-in {
+      animation: cndp-sr-pulse-in 420ms cubic-bezier(0.28, 0.08, 0.24, 1) 1160ms 1 both;
+    }
+    .sr-opt-c-in {
+      animation: cndp-sr-pulse-in 380ms cubic-bezier(0.28, 0.08, 0.24, 1) 1550ms 1 both;
+    }
+
+    /* Stage 3 (1940ms+): Closed-Loop Complete -> Halos & Bidirectional Steady Flow */
+    .sr-node-halo {
+      animation: cndp-sr-halo-settle 620ms cubic-bezier(0.22, 1, 0.36, 1) 1940ms 1 forwards;
+    }
+    .sr-node-aura {
+      opacity: 0.65;
+      transition-delay: 1940ms;
+    }
+    .sr-relay-caustic {
+      animation: cndp-sr-caustic 680ms cubic-bezier(0.22, 1, 0.36, 1) 1960ms 1 both;
+    }
+    .sr-relay-ring {
+      animation: cndp-sr-halo-settle 620ms cubic-bezier(0.22, 1, 0.36, 1) 1960ms 1 forwards;
+    }
+    .sr-core-aura {
+      opacity: 0.78;
+      transition-delay: 1940ms;
+    }
+    .sr-bg {
+      opacity: 1;
+      transition-delay: 1980ms;
+    }
+    .sr-flow-orb {
+      opacity: 0.36;
+      transition-delay: 2060ms;
+    }
+    .sr-flow-out {
+      opacity: 0.34;
+      transition-delay: 2060ms;
+    }
+    .sr-flow-back {
+      opacity: 0.32;
+      transition-delay: 2160ms;
+    }
+  }
+}
+
+/* =========================================================================
+   DARK GLASS THEME TOKENS (Exact Locked-in star_ring_option_d_final.html)
+   ========================================================================= */
+.cndp-sr-dark {
+  .sr-axis {
+    stroke: #64748b;
+    stroke-opacity: 0.13;
+  }
+  .sr-tick {
+    stroke: #c9a96e;
+    stroke-opacity: 0.22;
+  }
+  .sr-tick-m {
+    stroke: #e5c17b;
+    stroke-opacity: 0.36;
+  }
+  .sr-tick.sec-0,
+  .sr-tick-m.sec-0 {
+    stroke: #f3d999;
+    stroke-opacity: 0.92;
+    stroke-width: 1.6;
+    transition: none;
+  }
+  .sr-tick.sec-1,
+  .sr-tick-m.sec-1 {
+    stroke: #d8b982;
+    stroke-opacity: 0.5;
+  }
+  .sr-tick.sec-2,
+  .sr-tick-m.sec-2 {
+    stroke: #b89a64;
+    stroke-opacity: 0.3;
+  }
+  .sr-sec-pip {
+    fill: #e5c17b;
+    fill-opacity: 0.58;
+    stroke: #f6dc9d;
+    stroke-opacity: 0.45;
+  }
+  .sr-collar {
+    stroke: rgba(216, 186, 130, 0.3);
+  }
+  .sr-hand-frame {
+    stroke: #b89e72;
+    stroke-opacity: 0.52;
+  }
+  .sr-hand-lume {
+    fill: #cbd5e1;
+    fill-opacity: 0.46;
+  }
+  .sr-track {
+    stroke: #526582;
+    stroke-opacity: 0.22;
+  }
+  .sr-track-gold {
+    stroke: #d8ba82;
+    stroke-opacity: 0.24;
+  }
+  .sr-vein-1 {
+    stroke: #e5c17b;
+    stroke-opacity: 0.22;
+  }
+  .sr-vein-2 {
+    stroke: #7ccbf0;
+    stroke-opacity: 0.18;
+  }
+  .sr-core-bg {
+    fill: #0b1324;
+    stroke: #64748b;
+  }
+  .sr-core-facet {
+    fill: #1e3a8a;
+    fill-opacity: 0.08;
+    stroke: #e5c17b;
+    stroke-opacity: 0.36;
+  }
+  .sr-core-inner {
+    fill: #09101e;
+    stroke: #e5c17b;
+    stroke-opacity: 0.48;
+  }
+  .sr-core-lamp {
+    fill: #e5c17b;
+    opacity: 0.6;
+  }
+  .sr-relay-shell {
+    fill: #0a111f;
+    stroke: #d8ba82;
+    stroke-opacity: 0.44;
+  }
+  .sr-relay-core {
+    fill: #e5c17b;
+    fill-opacity: 0.16;
+  }
+  .sr-relay-spark {
+    fill: #f6dc9d;
+    opacity: 0.4;
+  }
+  .sr-relay-ring {
+    stroke: #f6dc9d;
+  }
+  .sr-node-ring {
+    fill: #070b14;
+    stroke: #475569;
+  }
+  .sr-node-gold {
+    stroke: #d8ba82;
+    stroke-opacity: 0.28;
+  }
+  .sr-node-dot {
+    fill: #94a3b8;
+    opacity: 0.44;
+  }
+  .sr-node-halo {
+    stroke: #a8e8ff;
+  }
+
+  &.is-lit {
+    .sr-core-bg {
+      fill: #162238;
+      stroke: #e2f1fc;
+      stroke-width: 1.15;
+      transition-delay: 0ms;
+    }
+    .sr-core-facet {
+      fill: #38bdf8;
+      fill-opacity: 0.12;
+      stroke: #f6dc9d;
+      stroke-opacity: 0.84;
+      transition-delay: 0ms;
+    }
+    .sr-core-inner {
+      stroke: #fffdf5;
+      stroke-opacity: 0.92;
+      transition-delay: 0ms;
+    }
+    .sr-core-lamp {
+      fill: #fffdf7;
+      opacity: 1;
+      transition-delay: 0ms;
+    }
+    .sr-vein-1 {
+      stroke-opacity: 0.56;
+      transition-delay: 380ms;
+    }
+    .sr-relay-shell {
+      fill: #16243d;
+      stroke: #f6dc9d;
+      stroke-width: 1.35;
+      stroke-opacity: 0.92;
+      transition-delay: 600ms;
+    }
+    .sr-relay-core {
+      fill: #f6dc9d;
+      fill-opacity: 0.54;
+      transition-delay: 610ms;
+    }
+    .sr-relay-spark {
+      fill: #fffdf7;
+      opacity: 1;
+      transition-delay: 610ms;
+    }
+    .sr-vein-2 {
+      stroke-opacity: 0.48;
+      transition-delay: 760ms;
+    }
+    .sr-node-ring {
+      fill: #0e1a30;
+      stroke: #8ee3ff;
+      stroke-width: 1.25;
+      transition-delay: 1030ms;
+    }
+    .sr-node-gold {
+      stroke: #f6dc9d;
+      stroke-opacity: 0.82;
+      transition-delay: 1030ms;
+    }
+    .sr-node-dot {
+      fill: #6ee7b7;
+      opacity: 1;
+      transition-delay: 1060ms;
+    }
+    .sr-axis {
+      stroke-opacity: 0.21;
+      transition-delay: 1980ms;
+    }
+    .sr-tick {
+      stroke: #e8d2a6;
+      stroke-opacity: 0.44;
+    }
+    .sr-tick-m {
+      stroke: #fff3d1;
+      stroke-opacity: 0.78;
+    }
+    .sr-tick.sec-0,
+    .sr-tick-m.sec-0 {
+      stroke: #e8fbff;
+      stroke-opacity: 1;
+      stroke-width: 1.9;
+      transition: none;
+    }
+    .sr-tick.sec-1,
+    .sr-tick-m.sec-1 {
+      stroke: #7ce8ff;
+      stroke-opacity: 0.56;
+      stroke-width: 1.25;
+    }
+    .sr-tick.sec-2,
+    .sr-tick-m.sec-2 {
+      stroke: #38bdf8;
+      stroke-opacity: 0.34;
+    }
+    .sr-sec-pip {
+      fill: #e8fbff;
+      fill-opacity: 0.95;
+      stroke: #5eead4;
+      stroke-opacity: 0.88;
+      transition-delay: 1980ms;
+    }
+    .sr-collar {
+      stroke: rgba(246, 220, 157, 0.62);
+      transition-delay: 1980ms;
+    }
+    .sr-hand-frame {
+      stroke: #fff7e6;
+      stroke-opacity: 0.86;
+      stroke-width: 0.58;
+      transition-delay: 1980ms;
+    }
+    .sr-hand-lume {
+      fill: #fffbef;
+      fill-opacity: 0.98;
+      transition-delay: 2000ms;
+    }
+    .sr-track {
+      stroke: #6da4d6;
+      stroke-opacity: 0.38;
+      transition-delay: 2000ms;
+    }
+    .sr-track-gold {
+      stroke-opacity: 0.56;
+      transition-delay: 2000ms;
+    }
+  }
+}
+
+/* =========================================================================
+   LIGHT FROSTED GLASS THEME TOKENS (Architectural Sapphire & Brushed Brass)
+   Harmonized with DESIGN.md #EEF3FB cold-mist canvas + #1D4ED8 / #4338CA
+   ========================================================================= */
+.cndp-sr-light {
+  .sr-axis {
+    stroke: #64748b;
+    stroke-opacity: 0.16;
+  }
+  .sr-tick {
+    stroke: #a17428;
+    stroke-opacity: 0.34;
+  }
+  .sr-tick-m {
+    stroke: #92601a;
+    stroke-opacity: 0.56;
+  }
+  .sr-tick.sec-0,
+  .sr-tick-m.sec-0 {
+    stroke: #1d4ed8;
+    stroke-opacity: 0.95;
+    stroke-width: 1.7;
+    transition: none;
+  }
+  .sr-tick.sec-1,
+  .sr-tick-m.sec-1 {
+    stroke: #3b82f6;
+    stroke-opacity: 0.54;
+  }
+  .sr-tick.sec-2,
+  .sr-tick-m.sec-2 {
+    stroke: #60a5fa;
+    stroke-opacity: 0.32;
+  }
+  .sr-sec-pip {
+    fill: #b45309;
+    fill-opacity: 0.78;
+    stroke: #1d4ed8;
+    stroke-opacity: 0.45;
+  }
+  .sr-collar {
+    stroke: rgba(146, 96, 26, 0.42);
+  }
+  .sr-hand-frame {
+    stroke: #92601a;
+    stroke-opacity: 0.55;
+  }
+  .sr-hand-lume {
+    fill: #f8fafc;
+    fill-opacity: 0.85;
+  }
+  .sr-track {
+    stroke: #475569;
+    stroke-opacity: 0.24;
+  }
+  .sr-track-gold {
+    stroke: #b47d2b;
+    stroke-opacity: 0.34;
+  }
+  .sr-vein-1 {
+    stroke: #b45309;
+    stroke-opacity: 0.28;
+  }
+  .sr-vein-2 {
+    stroke: #1d4ed8;
+    stroke-opacity: 0.24;
+  }
+  .sr-core-bg {
+    fill: rgba(255, 255, 255, 0.88);
+    stroke: #475569;
+  }
+  .sr-core-facet {
+    fill: #1d4ed8;
+    fill-opacity: 0.08;
+    stroke: #b45309;
+    stroke-opacity: 0.48;
+  }
+  .sr-core-inner {
+    fill: rgba(238, 243, 251, 0.92);
+    stroke: #b45309;
+    stroke-opacity: 0.62;
+  }
+  .sr-core-lamp {
+    fill: #b45309;
+    opacity: 0.76;
+  }
+  .sr-relay-shell {
+    fill: rgba(255, 255, 255, 0.88);
+    stroke: #b45309;
+    stroke-opacity: 0.56;
+  }
+  .sr-relay-core {
+    fill: #b45309;
+    fill-opacity: 0.18;
+  }
+  .sr-relay-spark {
+    fill: #92400e;
+    opacity: 0.58;
+  }
+  .sr-relay-ring {
+    stroke: #b45309;
+  }
+  .sr-node-ring {
+    fill: rgba(255, 255, 255, 0.9);
+    stroke: #64748b;
+  }
+  .sr-node-gold {
+    stroke: #b47d2b;
+    stroke-opacity: 0.44;
+  }
+  .sr-node-dot {
+    fill: #475569;
+    opacity: 0.62;
+  }
+  .sr-node-halo {
+    stroke: #1d4ed8;
+  }
+
+  &.is-lit {
+    .sr-core-bg {
+      fill: rgba(255, 255, 255, 0.96);
+      stroke: #1d4ed8;
+      stroke-width: 1.25;
+      transition-delay: 0ms;
+    }
+    .sr-core-facet {
+      fill: #1d4ed8;
+      fill-opacity: 0.14;
+      stroke: #b45309;
+      stroke-opacity: 0.88;
+      transition-delay: 0ms;
+    }
+    .sr-core-inner {
+      stroke: #1d4ed8;
+      stroke-opacity: 0.92;
+      transition-delay: 0ms;
+    }
+    .sr-core-lamp {
+      fill: #d97706;
+      opacity: 1;
+      transition-delay: 0ms;
+    }
+    .sr-vein-1 {
+      stroke-opacity: 0.62;
+      transition-delay: 380ms;
+    }
+    .sr-relay-shell {
+      fill: rgba(255, 255, 255, 0.96);
+      stroke: #b45309;
+      stroke-width: 1.35;
+      stroke-opacity: 0.92;
+      transition-delay: 600ms;
+    }
+    .sr-relay-core {
+      fill: #d97706;
+      fill-opacity: 0.44;
+      transition-delay: 610ms;
+    }
+    .sr-relay-spark {
+      fill: #1d4ed8;
+      opacity: 1;
+      transition-delay: 610ms;
+    }
+    .sr-vein-2 {
+      stroke-opacity: 0.56;
+      transition-delay: 760ms;
+    }
+    .sr-node-ring {
+      fill: rgba(255, 255, 255, 0.96);
+      stroke: #1d4ed8;
+      stroke-width: 1.3;
+      transition-delay: 1030ms;
+    }
+    .sr-node-gold {
+      stroke: #b45309;
+      stroke-opacity: 0.85;
+      transition-delay: 1030ms;
+    }
+    .sr-node-dot {
+      fill: #15803d;
+      opacity: 1;
+      transition-delay: 1060ms;
+    }
+    .sr-axis {
+      stroke-opacity: 0.24;
+      transition-delay: 1980ms;
+    }
+    .sr-tick {
+      stroke: #a17428;
+      stroke-opacity: 0.54;
+    }
+    .sr-tick-m {
+      stroke: #92400e;
+      stroke-opacity: 0.86;
+    }
+    .sr-tick.sec-0,
+    .sr-tick-m.sec-0 {
+      stroke: #1d4ed8;
+      stroke-opacity: 1;
+      stroke-width: 2;
+      transition: none;
+    }
+    .sr-tick.sec-1,
+    .sr-tick-m.sec-1 {
+      stroke: #2563eb;
+      stroke-opacity: 0.62;
+      stroke-width: 1.3;
+    }
+    .sr-tick.sec-2,
+    .sr-tick-m.sec-2 {
+      stroke: #60a5fa;
+      stroke-opacity: 0.36;
+    }
+    .sr-sec-pip {
+      fill: #1d4ed8;
+      fill-opacity: 0.96;
+      stroke: #047857;
+      stroke-opacity: 0.86;
+      transition-delay: 1980ms;
+    }
+    .sr-collar {
+      stroke: rgba(29, 78, 216, 0.58);
+      transition-delay: 1980ms;
+    }
+    .sr-hand-frame {
+      stroke: #1e3a8a;
+      stroke-opacity: 0.84;
+      stroke-width: 0.6;
+      transition-delay: 1980ms;
+    }
+    .sr-hand-lume {
+      fill: #ffffff;
+      fill-opacity: 1;
+      transition-delay: 2000ms;
+    }
+    .sr-track {
+      stroke: #3b5998;
+      stroke-opacity: 0.42;
+      transition-delay: 2000ms;
+    }
+    .sr-track-gold {
+      stroke-opacity: 0.62;
+      transition-delay: 2000ms;
+    }
+    .sr-flow-orb {
+      opacity: 0.44;
+    }
+    .sr-flow-out {
+      opacity: 0.42;
+    }
+    .sr-flow-back {
+      opacity: 0.4;
+    }
+  }
+}
+
+@keyframes cndp-sr-pulse-out {
+  0% {
+    stroke-dashoffset: 46;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.96;
+  }
+  84% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -200;
+    opacity: 0;
+  }
+}
+
+@keyframes cndp-sr-pulse-in {
+  0% {
+    stroke-dashoffset: -200;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.94;
+  }
+  84% {
+    opacity: 0.88;
+  }
+  100% {
+    stroke-dashoffset: 46;
+    opacity: 0;
+  }
+}
+
+@keyframes cndp-sr-caustic {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  34% {
+    opacity: 0.38;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.14;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes cndp-sr-halo-settle {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  48% {
+    opacity: 0.36;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+}
+
+@keyframes cndp-sr-f1000 {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cndp-sr-f200-out {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cndp-sr-f200-in {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cndp-sr-svg * {
+    animation: none !important;
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+  }
+}

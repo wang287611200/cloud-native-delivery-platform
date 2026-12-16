@@ -1,5 +1,11 @@
 export default [
   {
+    path: '/login',
+    layout: false,
+    hideInMenu: true,
+    component: './Login',
+  },
+  {
     path: '/',
     redirect: '/workspace/overview',
   },

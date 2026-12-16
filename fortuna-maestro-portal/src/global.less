@@ -35,6 +35,22 @@
   --cndp-console-text: #e2e8f0;
   --cndp-scrollbar-thumb: rgba(100, 116, 139, 0.28);
   --cndp-scrollbar-thumb-hover: rgba(71, 85, 105, 0.52);
+  --cndp-login-canvas: radial-gradient(circle at 14% 12%, rgba(191, 219, 254, 0.52) 0%, transparent 46%),
+    radial-gradient(circle at 86% 14%, rgba(224, 231, 255, 0.58) 0%, transparent 48%), #eef3fb;
+  --cndp-login-pool: radial-gradient(24% 42% at 31% 50%, rgba(29, 78, 216, 0.095) 0%, rgba(67, 56, 202, 0.045) 38%, rgba(238, 243, 251, 0) 100%),
+    radial-gradient(11% 20% at 31% 50%, rgba(180, 83, 9, 0.07) 0%, rgba(238, 243, 251, 0) 100%);
+  --cndp-login-pool-mobile: radial-gradient(60% 26% at 50% 24%, rgba(29, 78, 216, 0.095) 0%, rgba(180, 83, 9, 0.04) 48%, transparent 100%);
+  --cndp-login-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.88) 100%);
+  --cndp-login-card-border: rgba(148, 163, 184, 0.3);
+  --cndp-login-card-shadow: 0 20px 54px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --cndp-login-rim-catch: linear-gradient(180deg, rgba(29, 78, 216, 0) 0%, rgba(29, 78, 216, 0.45) 34%, rgba(180, 83, 9, 0.62) 50%, rgba(29, 78, 216, 0.38) 66%, rgba(29, 78, 216, 0) 100%);
+  --cndp-login-rim-catch-h: linear-gradient(90deg, rgba(29, 78, 216, 0) 0%, rgba(29, 78, 216, 0.45) 34%, rgba(180, 83, 9, 0.62) 50%, rgba(29, 78, 216, 0.38) 66%, rgba(29, 78, 216, 0) 100%);
+  --cndp-login-pill-bg: rgba(255, 255, 255, 0.78);
+  --cndp-login-pill-border: rgba(148, 163, 184, 0.34);
+  --cndp-login-pill-text: #334155;
+  --cndp-login-cta-bg: linear-gradient(125deg, #1e40af 0%, #1d4ed8 55%, #3730a3 100%);
+  --cndp-login-cta-border: rgba(29, 78, 216, 0.32);
+  --cndp-login-cta-shadow: 0 8px 22px rgba(29, 78, 216, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   --cndp-mono-font: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -75,6 +91,21 @@
   --cndp-console-text: #e2e8f0;
   --cndp-scrollbar-thumb: rgba(148, 163, 184, 0.26);
   --cndp-scrollbar-thumb-hover: rgba(148, 163, 184, 0.5);
+  --cndp-login-canvas: #050811;
+  --cndp-login-pool: radial-gradient(23% 40% at 31% 50%, rgba(56, 189, 248, 0.14) 0%, rgba(37, 99, 235, 0.08) 28%, rgba(15, 36, 84, 0.035) 56%, rgba(8, 16, 38, 0.008) 80%, rgba(5, 8, 17, 0) 100%),
+    radial-gradient(11% 19% at 31% 50%, rgba(232, 194, 122, 0.16) 0%, rgba(212, 175, 106, 0.05) 45%, rgba(5, 8, 17, 0) 100%);
+  --cndp-login-pool-mobile: radial-gradient(60% 26% at 50% 24%, rgba(56, 189, 248, 0.13) 0%, rgba(232, 194, 122, 0.06) 46%, transparent 100%);
+  --cndp-login-card-bg: linear-gradient(165deg, rgba(14, 22, 41, 0.86) 0%, rgba(8, 13, 26, 0.94) 100%);
+  --cndp-login-card-border: rgba(212, 175, 106, 0.18);
+  --cndp-login-card-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 244, 214, 0.08);
+  --cndp-login-rim-catch: linear-gradient(180deg, rgba(125, 211, 252, 0) 0%, rgba(125, 211, 252, 0.36) 34%, rgba(246, 211, 139, 0.54) 50%, rgba(125, 211, 252, 0.3) 66%, rgba(125, 211, 252, 0) 100%);
+  --cndp-login-rim-catch-h: linear-gradient(90deg, rgba(125, 211, 252, 0) 0%, rgba(125, 211, 252, 0.36) 34%, rgba(246, 211, 139, 0.54) 50%, rgba(125, 211, 252, 0.3) 66%, rgba(125, 211, 252, 0) 100%);
+  --cndp-login-pill-bg: rgba(10, 16, 30, 0.72);
+  --cndp-login-pill-border: rgba(229, 193, 123, 0.34);
+  --cndp-login-pill-text: #efe0be;
+  --cndp-login-cta-bg: linear-gradient(125deg, #152952 0%, #1e3f8a 58%, #224b9e 100%);
+  --cndp-login-cta-border: rgba(217, 179, 108, 0.36);
+  --cndp-login-cta-shadow: 0 10px 26px rgba(4, 7, 16, 0.65), inset 0 1px 0 rgba(255, 244, 214, 0.14);
 }
 
 html,
@@ -644,6 +675,11 @@ body,
     --cndp-glass-elevated: var(--cndp-bg-subtle);
     --cndp-glass-border: var(--cndp-border);
     --cndp-glass-shadow: none;
+    --cndp-login-card-bg: var(--cndp-bg-surface);
+    --cndp-login-card-border: var(--cndp-border);
+    --cndp-login-card-shadow: none;
+    --cndp-login-pill-bg: var(--cndp-bg-subtle);
+    --cndp-login-pill-border: var(--cndp-border);
   }
 
   .ant-pro-layout .ant-pro-sider,
@@ -655,7 +691,10 @@ body,
   .cndp-env-rail-item,
   .cndp-env-rail-add,
   .cndp-mobile-context-bar,
-  .cndp-mobile-bottom-nav {
+  .cndp-mobile-bottom-nav,
+  .cndp-login-card,
+  .cndp-login-floating-bar,
+  .cndp-login-hint-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -667,6 +706,10 @@ body,
     --cndp-glass-surface: var(--cndp-bg-surface);
     --cndp-glass-elevated: var(--cndp-bg-subtle);
     --cndp-glass-border: var(--cndp-border);
+    --cndp-login-card-bg: var(--cndp-bg-surface);
+    --cndp-login-card-border: var(--cndp-border);
+    --cndp-login-pill-bg: var(--cndp-bg-subtle);
+    --cndp-login-pill-border: var(--cndp-border);
   }
 
   .ant-pro-layout .ant-pro-sider,
@@ -678,7 +721,10 @@ body,
   .cndp-env-rail-item,
   .cndp-env-rail-add,
   .cndp-mobile-context-bar,
-  .cndp-mobile-bottom-nav {
+  .cndp-mobile-bottom-nav,
+  .cndp-login-card,
+  .cndp-login-floating-bar,
+  .cndp-login-hint-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -786,5 +832,232 @@ body,
 
   &::-webkit-scrollbar-thumb:hover {
     background: rgba(148, 163, 184, 0.58);
+  }
+}
+
+/* =========================================================================
+   DUAL-THEME MODE 2 LOGIN PAGE (Light Frosted Glass & Dark Glass)
+   Left-Field Optical Pool + Right Glass Card 1px Left-Bevel Specular Catch
+   ========================================================================= */
+.cndp-login-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  isolation: isolate;
+  background: var(--cndp-login-canvas);
+  color: var(--cndp-text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.cndp-login-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transform-origin: 31% 50%;
+  transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--cndp-login-pool);
+  z-index: 0;
+}
+
+.cndp-login-shell.is-closed-loop::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cndp-login-floating-bar {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--cndp-glass-surface);
+  border: 1px solid var(--cndp-glass-border);
+  box-shadow: var(--cndp-glass-shadow);
+  backdrop-filter: blur(var(--cndp-glass-blur));
+  -webkit-backdrop-filter: blur(var(--cndp-glass-blur));
+}
+
+.cndp-login-grid {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 72px 32px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.cndp-login-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px 40px;
+}
+
+.cndp-login-hero-mask {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 68%, transparent 100%);
+}
+
+.cndp-login-hint-pill {
+  margin-top: 4px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  background: var(--cndp-login-pill-bg);
+  border: 1px solid var(--cndp-login-pill-border);
+  color: var(--cndp-login-pill-text);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.4s ease, color 0.4s ease;
+  white-space: nowrap;
+}
+
+.cndp-login-card-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+/* Rock-steady right frosted glass login sanctuary (interior never flickers on ignition) */
+.cndp-login-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 416px;
+  border-radius: 12px;
+  padding: 32px 30px 26px;
+  background: var(--cndp-login-card-bg);
+  border: 1px solid var(--cndp-login-card-border);
+  box-shadow: var(--cndp-login-card-shadow);
+  backdrop-filter: blur(var(--cndp-glass-blur));
+  -webkit-backdrop-filter: blur(var(--cndp-glass-blur));
+}
+
+/* Mode 2 Signature: 1px Left-Bevel Physical Specular Rim Catch ONLY (zero interior bleed) */
+.cndp-login-card::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 14%;
+  bottom: 14%;
+  width: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--cndp-login-rim-catch);
+  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cndp-login-shell.is-closed-loop .cndp-login-card::before {
+  opacity: 0.92;
+  animation: cndp-login-rim-breath 4.2s ease-in-out 0.6s infinite;
+}
+
+.cndp-login-cta {
+  background: var(--cndp-login-cta-bg) !important;
+  border-color: var(--cndp-login-cta-border) !important;
+  box-shadow: var(--cndp-login-cta-shadow) !important;
+  color: #f8fafc !important;
+  font-weight: 500;
+  height: 42px;
+  border-radius: 8px;
+}
+
+.cndp-login-cta:hover {
+  filter: brightness(1.07);
+}
+
+@keyframes cndp-login-rim-breath {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.64;
+  }
+}
+
+@media (max-width: 991px) {
+  .cndp-login-shell::before {
+    transform-origin: 50% 24%;
+    background: var(--cndp-login-pool-mobile);
+  }
+
+  .cndp-login-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 68px 16px 32px;
+    gap: 12px;
+  }
+
+  .cndp-login-hero-stage {
+    padding: 4px 8px 12px;
+  }
+
+  .cndp-login-hero-mask {
+    max-width: 360px;
+  }
+
+  .cndp-login-card {
+    padding: 24px 20px 20px;
+  }
+
+  .cndp-login-card::before {
+    top: -1px;
+    bottom: auto;
+    left: 14%;
+    right: 14%;
+    width: auto;
+    height: 1px;
+    background: var(--cndp-login-rim-catch-h);
+  }
+}
+
+@media (max-width: 767px) {
+  .cndp-login-floating-bar {
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+  }
+
+  .cndp-login-hint-pill {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .cndp-login-card,
+  .cndp-login-floating-bar {
+    backdrop-filter: blur(var(--cndp-glass-blur-mobile));
+    -webkit-backdrop-filter: blur(var(--cndp-glass-blur-mobile));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cndp-login-shell.is-closed-loop .cndp-login-card::before {
+    animation: none !important;
   }
 }

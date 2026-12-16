@@ -1,6 +1,7 @@
 import {
   BellOutlined,
   CheckCircleFilled,
+  LoginOutlined,
   MoonOutlined,
   SearchOutlined,
   SunOutlined,
@@ -343,7 +344,13 @@ export const WorkspaceHeaderRight: React.FC = () => {
       <Dropdown
         menu={{
           selectedKeys: [state.currentUser.personaId],
-          onClick: ({ key }) => handlePersonaChange(key as PersonaId),
+          onClick: ({ key }) => {
+            if (key === '__open_login__') {
+              history.push('/login');
+              return;
+            }
+            handlePersonaChange(key as PersonaId);
+          },
           items: [
             {
               type: 'group',
@@ -353,6 +360,14 @@ export const WorkspaceHeaderRight: React.FC = () => {
                 icon: <SwapOutlined />,
                 label: `${PERSONA_PRESETS[pid].name} · ${PERSONA_PRESETS[pid].title}`,
               })),
+            },
+            {
+              type: 'divider',
+            },
+            {
+              key: '__open_login__',
+              icon: <LoginOutlined />,
+              label: '进入双主题登录页',
             },
           ],
         }}
